@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>최태영 — 2026 춘천시의원 후보 | 라선거구</title>
+<link rel="preload" as="image" href="profile.webp" type="image/webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#FF6B00;--orange-dark:#CC5500;--orange-mid:#FF8C33;
+  --orange-light:#FFB37A;--orange-pale:#FFF3E8;--orange-faint:#FFFAF6;
+  --dark:#1A1A1A;--mid:#555;--soft:#888;--lighter:#AAA;
+  --border:#EDE0D8;--white:#FFF;--off-white:#FAFAF8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans KR',sans-serif;font-weight:400;background:var(--white);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:54px;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:2px solid var(--orange);}
+.nav-logo{font-family:'Noto Serif KR',serif;font-size:1rem;color:var(--dark);font-weight:500;}
+.nav-links{display:flex;gap:1.8rem;}
+.nav-links a{font-size:.8rem;font-weight:400;color:var(--mid);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--orange);}
+.nav-cta{background:var(--orange);color:white!important;padding:.32rem .95rem;border-radius:4px;font-weight:400!important;}
+.nav-cta:hover{background:var(--orange-dark);}
+
+/* HERO — CSS keyframe animations (no JS needed) */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding:96px 5vw 56px;background:var(--orange-faint);position:relative;overflow:hidden;}
+#hero::before{content:'';position:absolute;top:-160px;right:-160px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,0,.07) 0%,transparent 70%);pointer-events:none;}
+.hero-text{position:relative;z-index:2;}
+
+.hero-badge{display:inline-flex;align-items:center;gap:.45rem;background:var(--orange);color:white;font-size:.7rem;font-weight:400;padding:.28rem .82rem;border-radius:100px;margin-bottom:1.3rem;letter-spacing:.3px;animation:fadeUp .6s .1s ease both;}
+.hero-badge .dot{width:5px;height:5px;background:white;border-radius:50%;animation:blink 1.5s infinite;}
+.hero-name{font-family:'Noto Serif KR',serif;font-size:clamp(3.4rem,6.5vw,5.8rem);font-weight:700;line-height:1.05;letter-spacing:-1px;color:var(--dark);margin-bottom:.42rem;animation:fadeUp .6s .2s ease both;}
+.hero-name em{color:var(--dark);font-style:normal;}
+.hero-district{font-size:.9rem;font-weight:400;color:var(--orange-dark);margin-bottom:1.3rem;animation:fadeUp .6s .28s ease both;}
+.hero-tagline{font-family:'Noto Serif KR',serif;font-size:clamp(.95rem,1.6vw,1.18rem);font-weight:400;color:var(--mid);line-height:2;margin-bottom:2.2rem;animation:fadeUp .6s .36s ease both;}
+.hero-tagline strong{color:var(--orange);font-weight:500;}
+.hero-btns{display:flex;gap:.9rem;flex-wrap:wrap;animation:fadeUp .6s .44s ease both;}
+
+.btn-main{background:var(--orange);color:white;padding:.76rem 1.8rem;border-radius:6px;font-weight:400;font-size:.88rem;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 3px 14px rgba(255,107,0,.3);}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(255,107,0,.4);}
+.btn-out{background:transparent;color:var(--orange);padding:.76rem 1.8rem;border-radius:6px;font-weight:400;font-size:.88rem;text-decoration:none;border:1.5px solid var(--orange);transition:background .2s,color .2s;}
+.btn-out:hover{background:var(--orange);color:white;}
+
+.hero-photo{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;animation:fadeUp .6s .2s ease both;}
+.photo-wrap{position:relative;width:clamp(220px,32vw,410px);}
+.photo-wrap::before{content:'';position:absolute;top:-9px;left:-9px;right:9px;bottom:9px;border:2px solid var(--orange);border-radius:12px;z-index:-1;opacity:.45;}
+.photo-wrap::after{content:'';position:absolute;top:9px;left:9px;right:-9px;bottom:-9px;background:var(--orange);border-radius:12px;z-index:-2;opacity:.08;}
+.photo-wrap img{width:100%;border-radius:10px;display:block;object-fit:cover;object-position:center top;max-height:490px;}
+.photo-badge{position:absolute;bottom:-15px;right:-15px;background:var(--orange);color:white;padding:.44rem .92rem;border-radius:6px;font-size:.72rem;font-weight:400;box-shadow:0 3px 10px rgba(255,107,0,.28);}
+
+/* SCROLL REVEAL — pure CSS, no JS */
+/* 요소가 뷰포트에 들어오면 @keyframes로 등장 */
+/* animation-play-state 트릭: 기본 paused, .in-view 클래스 추가 시 running */
+/* → JS 없이 IntersectionObserver 대신 CSS animation-timeline(최신) 또는 */
+/*   간단히 모든 reveal을 즉시 재생하되 stagger delay로 순서 표현 */
+
+/* 섹션별로 진입 시 애니메이션: scroll-driven animations (Chrome 115+) */
+/* 폴백: animation-fill-mode:both + 약간의 delay로 자연스럽게 */
+
+@keyframes revealUp{
+  from{opacity:0;transform:translateY(28px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* scroll-driven animation 지원 브라우저용 */
+@supports (animation-timeline: scroll()) {
+  .reveal{
+    animation: revealUp .6s ease both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+  .reveal-delay-1{animation-delay:0s;}
+  .reveal-delay-2{animation-delay:0s;}
+  .reveal-delay-3{animation-delay:0s;}
+}
+
+/* 폴백 (scroll-driven 미지원 브라우저) */
+@supports not (animation-timeline: scroll()) {
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .65s ease, transform .65s ease;
+  }
+  /* JS가 .visible 클래스를 붙여주는 방식 — 아래 인라인 script로 처리 */
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  .reveal-delay-1{transition-delay:.1s;}
+  .reveal-delay-2{transition-delay:.2s;}
+  .reveal-delay-3{transition-delay:.3s;}
+}
+
+/* STORY */
+.sec{padding:88px 5vw;}
+.sec-label{font-size:.67rem;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);margin-bottom:.7rem;}
+.sec-title{font-family:'Noto Serif KR',serif;font-weight:700;font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.28;margin-bottom:1rem;letter-spacing:-.4px;}
+
+#story{background:var(--dark);color:white;padding:100px 5vw;position:relative;overflow:hidden;}
+#story::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:rgba(255,107,0,.25);}
+.story-kicker{font-size:.68rem;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:2rem;}
+.story-headline{font-family:'Noto Serif KR',serif;font-size:clamp(1.9rem,4vw,3.2rem);font-weight:500;line-height:1.35;color:white;margin-bottom:3.5rem;max-width:720px;}
+.story-headline em{font-style:normal;color:var(--orange-light);border-bottom:1.5px solid rgba(255,179,122,.35);padding-bottom:1px;}
+.story-counter{display:flex;gap:3rem;margin-bottom:4rem;flex-wrap:wrap;}
+.counter-item{text-align:center;}
+.counter-num{font-family:'Noto Serif KR',serif;font-weight:700;font-size:clamp(3rem,6vw,5rem);line-height:1;color:var(--orange-light);display:block;margin-bottom:.3rem;}
+.counter-label{font-size:.78rem;font-weight:400;color:#aaa;line-height:1.6;max-width:160px;}
+.story-body{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:4rem;align-items:start;}
+.story-para{font-family:'Noto Serif KR',serif;font-size:1.05rem;font-weight:400;line-height:2.1;color:#ccc;}
+.story-para strong{color:var(--orange-light);font-weight:500;}
+.story-quote{border-left:3px solid var(--orange);padding:1.6rem 1.8rem;background:rgba(255,107,0,.05);border-radius:0 8px 8px 0;margin-bottom:4rem;}
+.story-quote p{font-family:'Noto Serif KR',serif;font-size:clamp(1.2rem,2.2vw,1.65rem);font-weight:400;line-height:1.7;color:white;}
+.story-quote p em{color:var(--orange-light);font-style:normal;}
+.story-quote cite{display:block;margin-top:1rem;font-size:.76rem;font-weight:400;color:#777;font-style:normal;}
+.story-conclusion{font-family:'Noto Serif KR',serif;font-size:clamp(1.05rem,1.8vw,1.35rem);font-weight:500;line-height:1.8;color:white;border-top:1px solid rgba(255,255,255,.08);padding-top:2.5rem;}
+.story-conclusion strong{color:var(--orange-light);}
+
+/* WHY */
+#why{background:#111;color:white;}
+#why .sec-title{color:white;}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-top:2rem;}
+.why-body p{font-size:.92rem;font-weight:400;line-height:2;color:#bbb;margin-bottom:1rem;}
+.why-body p strong{color:var(--orange-light);font-weight:500;}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.stat-card{background:rgba(255,107,0,.05);border:1px solid rgba(255,107,0,.18);border-radius:10px;padding:1.25rem;transition:border-color .3s,background .3s;}.stat-link{display:block;text-decoration:none;cursor:pointer;}.stat-link:hover{border-color:var(--orange);background:rgba(255,107,0,.15);transform:translateY(-2px);box-shadow:0 6px 18px rgba(255,107,0,.18);}
+.stat-card:hover{border-color:var(--orange);background:rgba(255,107,0,.1);}
+.stat-card .num{font-family:'Noto Serif KR',serif;font-weight:700;font-size:1.75rem;color:var(--orange-light);line-height:1;margin-bottom:.28rem;}
+.stat-card p{font-size:.77rem;font-weight:400;color:#999;line-height:1.6;}
+
+/* PROFILE */
+#profile{background:var(--off-white);}
+#profile .sec-title{color:var(--dark);}
+.profile-grid{display:grid;grid-template-columns:210px 1fr;gap:3rem;margin-top:2.2rem;align-items:start;}
+.profile-sidebar{background:white;border-radius:12px;padding:1.5rem;border:1px solid var(--border);text-align:center;position:sticky;top:64px;}
+.profile-sidebar h3{font-family:'Noto Serif KR',serif;font-size:1.45rem;color:var(--orange);font-weight:700;margin-bottom:.2rem;letter-spacing:-.5px;}
+.profile-sidebar .sub{font-size:.73rem;font-weight:400;color:var(--lighter);margin-bottom:1rem;}
+.tag{display:inline-block;background:var(--orange);color:white;font-size:.63rem;font-weight:400;padding:.15rem .55rem;border-radius:4px;margin:.15rem;}
+.tag.ol{background:transparent;color:var(--orange);border:1.5px solid var(--orange);}
+.pmeta{margin-top:1rem;text-align:left;font-size:.73rem;font-weight:400;color:var(--soft);line-height:2.1;border-top:1px solid var(--border);padding-top:.9rem;}
+.tl-block{margin-bottom:2rem;}
+.tl-block h4{font-size:.64rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--orange);border-left:3px solid var(--orange);padding-left:.65rem;margin-bottom:.8rem;}
+.tl-item{display:flex;gap:.85rem;padding:.56rem 0;border-bottom:1px solid var(--border);align-items:flex-start;}
+.tl-item:last-child{border-bottom:none;}
+.tl-y{min-width:62px;font-size:.67rem;font-weight:400;color:var(--orange);padding-top:2px;flex-shrink:0;}
+.tl-d{font-size:.83rem;font-weight:400;color:var(--mid);line-height:1.6;}
+.tl-d strong{display:block;color:var(--dark);font-weight:500;font-size:.86rem;margin-bottom:.04rem;}
+
+/* PLEDGE */
+#pledge{background:white;}
+#pledge .sec-title{color:var(--dark);}
+.pledge-lead{max-width:500px;margin-bottom:2.4rem;}
+.pledge-lead p{font-size:.92rem;font-weight:400;line-height:1.9;color:var(--mid);margin-top:.7rem;}
+.tabs{display:flex;gap:.32rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.tab{padding:.38rem .95rem;border-radius:100px;font-size:.76rem;font-weight:400;cursor:pointer;border:1px solid var(--border);background:white;color:var(--soft);transition:all .18s;}
+.tab.on,.tab:hover{background:var(--orange);border-color:var(--orange);color:white;}
+.tab.key-tab{border-color:var(--orange);color:var(--orange);}
+.tab.key-tab.on,.tab.key-tab:hover{background:var(--orange);color:white;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;}
+.card{border:1px solid var(--border);border-radius:10px;padding:1.25rem;background:white;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(255,107,0,.08);border-color:var(--orange-mid);}
+.card-icon{font-size:1.4rem;margin-bottom:.55rem;}
+.card-cat{font-size:.62rem;font-weight:500;letter-spacing:1.8px;text-transform:uppercase;color:var(--orange);margin-bottom:.32rem;}
+.card h3{font-size:.87rem;font-weight:500;color:var(--dark);margin-bottom:.42rem;line-height:1.45;}
+.card p{font-size:.78rem;font-weight:400;color:var(--soft);line-height:1.75;}
+.card-kpi{display:inline-block;margin-top:.62rem;background:var(--orange-pale);color:var(--orange-dark);font-size:.66rem;font-weight:400;padding:.15rem .56rem;border-radius:4px;}
+
+/* KEY CARD */
+.card.key-card{display:flex;align-items:center;gap:2rem;border:1.5px solid var(--orange);border-radius:14px;padding:1.8rem 2.2rem;background:linear-gradient(105deg,var(--white) 55%,var(--orange-faint));position:relative;}
+.card.key-card:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(255,107,0,.15);border-color:var(--orange-dark);}
+.key-card-left{display:flex;flex-direction:column;align-items:center;gap:.55rem;flex-shrink:0;width:68px;}
+.key-card-num{font-family:'Noto Serif KR',serif;font-size:.72rem;font-weight:700;color:var(--orange);background:var(--orange-pale);border-radius:100px;padding:.15rem .62rem;letter-spacing:.3px;}
+.key-card-icon{font-size:2.2rem;line-height:1;}
+.key-card-divider{width:1px;align-self:stretch;background:var(--border);flex-shrink:0;}
+.key-card-body{flex:1;min-width:0;}
+.key-card-body .card-cat{font-size:.63rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:.3rem;}
+.key-card-body h3{font-family:'Noto Serif KR',serif;font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:.55rem;line-height:1.35;}
+.key-card-body p{font-size:.87rem;font-weight:400;color:var(--mid);line-height:1.85;}
+.key-card-body .card-kpi{margin-top:.8rem;font-size:.7rem;padding:.18rem .7rem;}
+.key-badge{position:absolute;top:1rem;right:1.2rem;background:var(--orange);color:white;font-size:.6rem;font-weight:400;padding:.13rem .55rem;border-radius:100px;letter-spacing:.5px;}
+
+/* CONTACT */
+#contact{background:var(--orange-faint);}
+#contact .sec-title{color:var(--dark);}
+.sec-sub{font-size:.92rem;font-weight:400;color:var(--mid);line-height:1.9;max-width:440px;margin-top:.5rem;}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.95rem;margin-top:2rem;}
+.contact-card{background:white;border:1px solid var(--border);border-radius:10px;padding:1.25rem;display:flex;align-items:center;gap:.85rem;text-decoration:none;color:var(--dark);transition:transform .2s,box-shadow .2s,border-color .2s;}
+.contact-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(255,107,0,.1);border-color:var(--orange);}
+.c-icon{width:38px;height:38px;border-radius:8px;background:var(--orange);color:white;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.c-label{font-size:.64rem;font-weight:400;color:var(--lighter);margin-bottom:.14rem;}
+.c-val{font-size:.83rem;font-weight:500;color:var(--dark);}
+
+/* CTA */
+#cta{background:var(--orange);color:white;padding:88px 5vw;text-align:center;position:relative;overflow:hidden;}
+#cta::before{content:'최태영';position:absolute;font-family:'Noto Serif KR',serif;font-size:16rem;color:rgba(255,255,255,.04);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;}
+#cta .sec-label{color:rgba(255,255,255,.6);}
+#cta .sec-title{color:white;max-width:500px;margin:0 auto .9rem;}
+#cta p{font-family:'Noto Serif KR',serif;font-size:.95rem;font-weight:400;color:rgba(255,255,255,.82);max-width:420px;margin:0 auto 2.2rem;line-height:2;}
+.btn-w{background:white;color:var(--orange);padding:.82rem 2rem;border-radius:6px;font-weight:400;font-size:.88rem;text-decoration:none;display:inline-block;transition:transform .2s,box-shadow .2s;box-shadow:0 3px 12px rgba(0,0,0,.12);margin:.35rem;}
+.btn-w:hover{transform:translateY(-2px);box-shadow:0 7px 20px rgba(0,0,0,.17);}
+.btn-ow{background:transparent;color:white;padding:.82rem 2rem;border-radius:6px;font-weight:400;font-size:.88rem;text-decoration:none;display:inline-block;border:1.5px solid rgba(255,255,255,.6);margin:.35rem;transition:background .2s;}
+.btn-ow:hover{background:rgba(255,255,255,.12);}
+
+/* FOOTER */
+footer{background:var(--dark);color:#555;text-align:center;padding:2rem 5vw;font-size:.74rem;font-weight:400;line-height:2;}
+footer strong{color:#bbb;font-weight:500;}
+
+.stripe{height:4px;background:repeating-linear-gradient(90deg,var(--orange) 0,var(--orange) 32px,var(--orange-dark) 32px,var(--orange-dark) 48px,var(--orange) 48px);}
+
+@media(max-width:768px){
+  #hero{grid-template-columns:1fr;padding-top:74px;}
+  .hero-photo{order:-1;}.photo-wrap{width:200px;}
+  .story-body,.why-grid,.profile-grid{grid-template-columns:1fr;}
+  .stat-grid{grid-template-columns:1fr 1fr;}
+  .story-counter{gap:2rem;}
+  .nav-links{display:none;}
+  .profile-sidebar{position:static;}
+  .card.key-card{flex-direction:column;align-items:flex-start;gap:1rem;padding:1.4rem;}
+  .key-card-left{flex-direction:row;width:auto;}
+  .key-card-divider{display:none;}
+}
+
+/* ── RADIO TAB FILTER (no JS) ── */
+/* 기본: 핵심공약만 표시 (key 탭 체크됨) */
+/* 기본: 핵심공약 카드만 flex로 표시 */
+#cardGrid { display:flex; flex-direction:column; }
+.card { display:none; }
+.card[data-key="1"] { display:flex; }
+
+/* 전체 */
+#t-all:checked ~ .tabs ~ #cardGrid { display:grid !important; flex-direction:unset !important; }
+#t-all:checked ~ .tabs ~ #cardGrid .card { display:block !important; }
+
+/* 핵심공약 */
+#t-key:checked ~ .tabs ~ #cardGrid { display:flex !important; flex-direction:column !important; }
+#t-key:checked ~ .tabs ~ #cardGrid .card { display:none !important; }
+#t-key:checked ~ .tabs ~ #cardGrid .card[data-key="1"] { display:flex !important; }
+
+/* 청년·일자리 */
+#t-youth:checked ~ .tabs ~ #cardGrid { display:grid !important; flex-direction:unset !important; }
+#t-youth:checked ~ .tabs ~ #cardGrid .card { display:none !important; }
+#t-youth:checked ~ .tabs ~ #cardGrid .card[data-c="youth"] { display:block !important; }
+
+/* 상권·경제 */
+#t-econ:checked ~ .tabs ~ #cardGrid { display:grid !important; flex-direction:unset !important; }
+#t-econ:checked ~ .tabs ~ #cardGrid .card { display:none !important; }
+#t-econ:checked ~ .tabs ~ #cardGrid .card[data-c="econ"] { display:block !important; }
+
+/* 교통 */
+#t-trans:checked ~ .tabs ~ #cardGrid { display:grid !important; flex-direction:unset !important; }
+#t-trans:checked ~ .tabs ~ #cardGrid .card { display:none !important; }
+#t-trans:checked ~ .tabs ~ #cardGrid .card[data-c="trans"] { display:block !important; }
+
+/* 안전·환경 */
+#t-safe:checked ~ .tabs ~ #cardGrid { display:grid !important; flex-direction:unset !important; }
+#t-safe:checked ~ .tabs ~ #cardGrid .card { display:none !important; }
+#t-safe:checked ~ .tabs ~ #cardGrid .card[data-c="safe"] { display:block !important; }
+
+/* 복지·교육 */
+#t-welf:checked ~ .tabs ~ #cardGrid { display:grid !important; flex-direction:unset !important; }
+#t-welf:checked ~ .tabs ~ #cardGrid .card { display:none !important; }
+#t-welf:checked ~ .tabs ~ #cardGrid .card[data-c="welf"] { display:block !important; }
+
+/* 행정혁신 */
+#t-ref:checked ~ .tabs ~ #cardGrid { display:grid !important; flex-direction:unset !important; }
+#t-ref:checked ~ .tabs ~ #cardGrid .card { display:none !important; }
+#t-ref:checked ~ .tabs ~ #cardGrid .card[data-c="ref"] { display:block !important; }
+
+/* 활성 탭 강조 */
+#t-key:checked ~ .tabs label[for="t-key"],
+#t-all:checked ~ .tabs label[for="t-all"],
+#t-youth:checked ~ .tabs label[for="t-youth"],
+#t-econ:checked ~ .tabs label[for="t-econ"],
+#t-trans:checked ~ .tabs label[for="t-trans"],
+#t-safe:checked ~ .tabs label[for="t-safe"],
+#t-welf:checked ~ .tabs label[for="t-welf"],
+#t-ref:checked ~ .tabs label[for="t-ref"] {
+  background: var(--orange) !important;
+  border-color: var(--orange) !important;
+  color: white !important;
+}
+
+/* 이미지 최적화 */
+.photo-wrap picture { display:block; width:100%; }
+.photo-wrap img { will-change:auto; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">최태영 · 2026</div>
+  <div class="nav-links">
+    <a href="#story">이야기</a>
+    <a href="#profile">이력</a>
+    <a href="#pledge">공약</a>
+    <a href="#contact">연락처</a>
+    <a href="#cta" class="nav-cta">지지하기</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-badge"><span class="dot"></span>2026 춘천시의원 후보 · 라선거구 · 개혁신당</div>
+    <h1 class="hero-name"><em>최태영</em></h1>
+    <p class="hero-district">강원대학교 춘천캠퍼스 · 춘천시의원 라선거구 출마</p>
+    <p class="hero-tagline">강원대에서 공부하고, 춘천에서 살며,<br><strong>청년의 목소리를 시의회에 직접 전하겠습니다.</strong></p>
+    <div class="hero-btns">
+      <a href="#pledge" class="btn-main">📋 6대 공약 보기</a>
+      <a href="#story" class="btn-out">📖 이야기 읽기</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <div class="photo-wrap">
+      <picture>
+        <source srcset="profile.webp" type="image/webp">
+        <img
+          src="profile.jpg"
+          alt="최태영 후보"
+          loading="eager"
+          decoding="async"
+          width="711" height="1067"
+          style="background:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABsSFBcUERsXFhceHBsgKEIrKCUlKFE6PTBCYFVlZF9VXVtqeJmBanGQc1tdhbWGkJ6jq62rZ4C8ybqmx5moq6T/2wBDARweHigjKE4rK06kbl1upKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKT/wAARCAAbABIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwBJmWAjMZcscABc5pblVazd/LMZCE4K4Oah1DUJLa6WNEUFMElhz9PalW/a8s5xIqh0Q8juKzgnoy5tXY+GIGFCf7o/lRUkDJ5EeXAO0dvaiuZydzqSVjP1mK4EyTXCKGZfmKdOvGaktbOSKyllJDGaMhVXlumeRXTyW0E5xLErjHcVUuIIo/IRECqZQDjjr1rs20OPcxUkUIoLKCAO9FdL9htP+feP/vmisPYLube2fY//2Q==') center/cover no-repeat;image-rendering:auto;"
+        >
+      </picture>
+      <div class="photo-badge">🗳️ 춘천시의원 후보</div>
+    </div>
+  </div>
+</section>
+<div class="stripe"></div>
+
+<section id="story">
+  <p class="story-kicker reveal">우리 얘기, 우리가 해야 합니다</p>
+  <h2 class="story-headline reveal">강원대 학생 <em>1만 6천 명</em>이 있는 선거구,<br>시의회에 우리 목소리는 없었습니다.</h2>
+  <div class="story-counter reveal">
+    <div class="counter-item"><span class="counter-num">0</span><span class="counter-label">현 춘천시의원 중<br>20대 의원 수</span></div>
+    <div class="counter-item"><span class="counter-num">6,000</span><span class="counter-label">라선거구 내<br>강원대 재학생 수 추정</span></div>
+    <div class="counter-item"><span class="counter-num">4년</span><span class="counter-label">다음 당선자가<br>결정할 임기</span></div>
+  </div>
+  <div class="story-body">
+    <p class="story-para reveal">춘천에서 4년을 살았습니다.<br>수업이 끝나면 300번 버스를 기다렸고,<br>강원대 정문 앞 공터가 여전히 비어 있는 걸 지나쳤습니다.<br><br>그러다 주변 친구들이 하나둘 춘천을 떠나기 시작했습니다.<br><strong>"여기선 미래가 없어"</strong>라는 말과 함께.</p>
+    <p class="story-para reveal reveal-delay-1">그때 찾아봤습니다.<br>춘천시의회에 20대가 몇 명이나 있는지.<br><br><strong>단 한 명도 없었습니다.</strong><br><br>버스 배차, 대학로 상권, 청년 일자리—<br>우리 삶에 직접 영향을 미치는 결정들이<br>우리 없이 내려지고 있었습니다.</p>
+  </div>
+  <div class="story-quote reveal">
+    <p>"우리 얘기인데, 왜 우리가 없었을까."<br>기다리면 누군가 해주겠지 생각했습니다.<br>그런데 <em>아무도 오지 않았습니다.</em></p>
+    <cite>— 최태영, 출마를 결심한 날</cite>
+  </div>
+  <p class="story-conclusion reveal">강원대 학생으로서, 20대 청년으로서,<br>저는 직접 시의회 문을 두드리기로 했습니다.<br><br><strong>우리 얘기는 우리가 해야 합니다.</strong></p>
+</section>
+<div class="stripe"></div>
+
+<section id="why" class="sec">
+  <p class="sec-label reveal">왜 강원대에서 출마하는가</p>
+  <h2 class="sec-title reveal">강원대 학생이<br>춘천시의원이 되어야 합니다</h2>
+  <div class="why-grid">
+    <div class="why-body reveal">
+      <p>춘천시의회 라선거구에는 <strong>강원대학교 춘천캠퍼스가 포함</strong>됩니다. 재학생 약 1만 6,000명이 생활하지만, 그들의 목소리를 대변하는 의원은 없었습니다.</p>
+      <p>저는 강원대 컴퓨터공학과 학생으로서, 청년 정착·상권·교통·행정 혁신까지 <strong>강원대와 춘천의 연결고리가 되겠습니다.</strong></p>
+      <p>개혁신당 소속으로, 외유성 해외연수 폐지·의정비 연동제 등 <strong>기성 정치의 관행을 끊겠습니다.</strong></p>
+    </div>
+    <div class="stat-grid reveal">
+      <a href="https://www.kangwon.ac.kr" target="_blank" class="stat-card stat-link"><div class="num">1만 6천</div><p>강원대 춘천캠퍼스 재학생</p></a>
+      <a href="https://www.kangwon.ac.kr" target="_blank" class="stat-card stat-link"><div class="num">국내 1위</div><p>강원대 캠퍼스 면적 963,425㎡<br>자율주행 실증 최적 조건</p></a>
+      <a href="https://council.chuncheon.go.kr/source/korean/member/assemblymen_list.html" target="_blank" class="stat-card stat-link"><div class="num">0명</div><p>현 춘천시의회 20대 의원 수<br>청년 목소리가 없습니다</p></a>
+      <a href="#pledge" class="stat-card stat-link"><div class="num">28개</div><p>6대 분야 구체적 공약<br>예산·KPI·추진일정 명시</p></a>
+    </div>
+  </div>
+</section>
+<div class="stripe"></div>
+
+<section id="profile" class="sec">
+  <p class="sec-label reveal">후보 이력</p>
+  <h2 class="sec-title reveal">강원대에서 자라고<br>정치로 변화를 만들다</h2>
+  <div class="profile-grid">
+    <div class="profile-sidebar reveal">
+      <h3>최태영</h3>
+      <p class="sub">춘천시의원 후보 · 라선거구</p>
+      <span class="tag">개혁신당</span><span class="tag ol">강원대 컴공</span><span class="tag">2030 청년</span>
+      <div class="pmeta">
+        <div>🎓 강원대학교 컴퓨터공학과 휴학</div>
+        <div>📖 행정학과 복수전공 (2학기)</div>
+        <div>🏛️ 개혁신당 춘천 라선거구 후보</div>
+        <div>📍 강원도 춘천시</div>
+        <div>🗳️ 2026 지방선거 출마</div>
+      </div>
+    </div>
+    <div>
+      <div class="tl-block reveal">
+        <h4>🏛️ 정치 이력</h4>
+        <div class="tl-item"><div class="tl-y">2026.02~</div><div class="tl-d"><strong>개혁신당 춘천시 라선거구 후보</strong>2026 지방선거 춘천시의원 후보 출마</div></div>
+        <div class="tl-item"><div class="tl-y">2025.10~</div><div class="tl-d"><strong>개혁신당 캠퍼스 지부 강원 스테이션 운영</strong>강원 지역 대학생 정치 참여 확대</div></div>
+        <div class="tl-item"><div class="tl-y">2025.07~</div><div class="tl-d"><strong>개혁신당 캠퍼스 지부 강원대 지부장</strong>강원대 내 개혁신당 조직 창설 및 운영</div></div>
+        <div class="tl-item"><div class="tl-y">2025.04</div><div class="tl-d"><strong>이준석 선대위 미래희망위원회 부위원장</strong>(04.13~06.03)</div></div>
+        <div class="tl-item"><div class="tl-y">2025.04</div><div class="tl-d"><strong>이준석 선대위 대학생미래개혁단 단장</strong>전국 대학생 조직 총괄 (04.24~06.03)</div></div>
+        <div class="tl-item"><div class="tl-y">2025.01~</div><div class="tl-d"><strong>개혁신당 으뜸당원협의회 활동</strong></div></div>
+        <div class="tl-item"><div class="tl-y">2024.09</div><div class="tl-d"><strong>개혁신당 L&amp;L Academy 1기 수료</strong>(09.05~12.26)</div></div>
+      <div class="tl-block reveal">
+      <div class="tl-block reveal">
+        <h4>🎓 강원대학교 이력</h4>
+        <div class="tl-item"><div class="tl-y">2025.03~</div><div class="tl-d"><strong>강원대 창업동아리 VOTICA 팀장</strong>강원대 창업지원단 소속</div></div>
+        <div class="tl-item"><div class="tl-y">2025.01</div><div class="tl-d"><strong>백령천문우주과학연구회 회장</strong>강원대 중앙동아리 (2025.01~06)</div></div>
+        <div class="tl-item"><div class="tl-y">2024.09</div><div class="tl-d"><strong>백령천문과학우주연구회 세미나 부장</strong>(2024.09~12)</div></div>
+        <div class="tl-item"><div class="tl-y">2024.08</div><div class="tl-d"><strong>강원대 하계 SW캠프 3등 수상</strong></div></div>
+        <div class="tl-item"><div class="tl-y">2024.04</div><div class="tl-d"><strong>LINK3.0 창업동아리 '블루어리' 팀장</strong>(2024.04~12)</div></div>
+        <div class="tl-item"><div class="tl-y">2021~</div><div class="tl-d"><strong>강원대학교 컴퓨터공학과 휴학 중</strong>행정학과 2학기 복수전공</div></div>
+        <h4>🏆 수상 및 주요 활동</h4>
+        <div class="tl-item"><div class="tl-y">2025.03</div><div class="tl-d"><strong>대학생청소년멘토링 멘토</strong>사북사랑자람터 지역아동센터 (2025.03~2026.02)</div></div>
+        <div class="tl-item"><div class="tl-y">2025</div><div class="tl-d"><strong>춘천미래동행재단 정책 아이디어 공모전 대상</strong>춘천형 '스마트 이음터' 제안</div></div>
+        <div class="tl-item"><div class="tl-y">2024.05</div><div class="tl-d"><strong>제8회 청년의 날 청년정책경진대회 기획단 부단장</strong>청년과미래 소속</div></div>
+        <div class="tl-item"><div class="tl-y">2024</div><div class="tl-d"><strong>초광역 GPT·AI활용 창업경진대회 은상</strong>Microsoft 수상</div></div>
+        <div class="tl-item"><div class="tl-y">2024</div><div class="tl-d"><strong>로컬 국토대장정 '영웅 만들기' 1조 조장</strong>한국청년기업가정신재단상</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="stripe"></div>
+
+<section id="pledge" class="sec">
+  <div class="pledge-lead reveal">
+    <p class="sec-label">6대 분야 · 28개 공약</p>
+    <h2 class="sec-title">구체적인 숫자로<br>약속합니다</h2>
+    <p>모든 공약은 예산·KPI·추진일정을 명시했습니다.<br>화려한 말이 아닌, 실행 가능한 계획입니다.</p>
+  </div>
+<input type="radio" name="pledge-tab" id="t-key" value="key" checked hidden>
+  <input type="radio" name="pledge-tab" id="t-all" value="all" hidden>
+  <input type="radio" name="pledge-tab" id="t-youth" value="youth" hidden>
+  <input type="radio" name="pledge-tab" id="t-econ" value="econ" hidden>
+  <input type="radio" name="pledge-tab" id="t-trans" value="trans" hidden>
+  <input type="radio" name="pledge-tab" id="t-safe" value="safe" hidden>
+  <input type="radio" name="pledge-tab" id="t-welf" value="welf" hidden>
+  <input type="radio" name="pledge-tab" id="t-ref" value="ref" hidden>
+  <div class="tabs">
+    <label class="tab key-tab" for="t-key">⭐ 핵심공약</label>
+    <label class="tab" for="t-all">전체</label>
+    <label class="tab" for="t-youth">🏢 청년·일자리</label>
+    <label class="tab" for="t-econ">🏗️ 상권·경제</label>
+    <label class="tab" for="t-trans">🚌 교통</label>
+    <label class="tab" for="t-safe">⚡ 안전·환경</label>
+    <label class="tab" for="t-welf">🐕 복지·교육</label>
+    <label class="tab" for="t-ref">📢 행정혁신</label>
+  </div>
+  <div class="cards" id="cardGrid">
+    <div class="card key-card" data-c="trans" data-key="1"><span class="key-badge">⭐ 핵심공약</span><div class="key-card-left"><span class="key-card-num">01</span><span class="key-card-icon">🚌</span></div><div class="key-card-divider"></div><div class="key-card-body"><p class="card-cat">교통 인프라</p><h3>300번 버스 증차 + 자율주행 전환</h3><p>남춘천역~강원대~춘천역 배차 30분→15분 단축. 강원대 통학생 5,000명/일 직접 수혜. 장기적으로 자율주행버스 전환.</p><span class="card-kpi">목표: 탑승객 +30%</span></div></div>
+    <div class="card key-card" data-c="econ" data-key="1"><span class="key-badge">⭐ 핵심공약</span><div class="key-card-left"><span class="key-card-num">02</span><span class="key-card-icon">🎡</span></div><div class="key-card-divider"></div><div class="key-card-body"><p class="card-cat">상권·경제</p><h3>강원대 정문 '진짜 대학로' 완성</h3><p>정문 앞 공터 3,000㎡ 준주거지역 변경, 청년 창업 점포 30개 유치. 재학생 1만 6천명과 인근 주민 3만명 수혜.</p><span class="card-kpi">목표: 일 유동인구 +1,000명</span></div></div>
+    <div class="card key-card" data-c="ref" data-key="1"><span class="key-badge">⭐ 핵심공약</span><div class="key-card-left"><span class="key-card-num">03</span><span class="key-card-icon">🚫</span></div><div class="key-card-divider"></div><div class="key-card-body"><p class="card-cat">행정혁신</p><h3>외유성 해외연수 전면 폐지</h3><p>연 5천만원 해외연수 예산 전액을 청년 장학금 50명으로 환원. 추가 시비 0원 — 의회 규칙 개정만으로 즉시 실행.</p><span class="card-kpi">목표: 의회 신뢰도 +20점</span></div></div>
+    <div class="card key-card" data-c="trans" data-key="1"><span class="key-badge">⭐ 핵심공약</span><div class="key-card-left"><span class="key-card-num">04</span><span class="key-card-icon">🚆</span></div><div class="key-card-divider"></div><div class="key-card-body"><p class="card-cat">교통 인프라</p><h3>경춘선↔시내버스 무료 환승</h3><p>춘천역·남춘천역 하차 후 30분 내 시내버스 요금 전액 지원. 일 2,800명 수혜. 연 1.5억원으로 대중교통 체감도 대폭 향상.</p><span class="card-kpi">목표: 탑승객 +10%</span></div></div>
+    <div class="card key-card" data-c="ref" data-key="1"><span class="key-badge">⭐ 핵심공약</span><div class="key-card-left"><span class="key-card-num">05</span><span class="key-card-icon">🔖</span></div><div class="key-card-divider"></div><div class="key-card-body"><p class="card-cat">행정혁신</p><h3>청년 연령 기준 만 45세→만 39세 인하</h3><p>현재 춘천시 청년 기준은 만 45세. 2030세대에게 집중하도록 만 39세로 현실화합니다. 예산 재배분으로 실질 청년 지원 강화.</p><span class="card-kpi">목표: 조례 개정 1년차 완료</span></div></div>
+    <div class="card" data-c="youth"><div class="card-icon">🏢</div><p class="card-cat">청년·일자리</p><h3>투탑시티 '카펠라 밸리' 조성</h3><p>고공실 상층부를 청년 창업·주거 복합 공간으로 전환. 월 15만원 오피스 120실 제공.</p><span class="card-kpi">목표: 입주 120팀</span></div>
+    <div class="card" data-c="youth"><div class="card-icon">🎓</div><p class="card-cat">청년·일자리</p><h3>대학원생 R&amp;D 장학금</h3><p>강원대 대학원생에게 시정 연구 용역 위탁. 월 80만원 생활비 지원, 3년차 100명 목표.</p><span class="card-kpi">목표: 연 100명 지원</span></div>
+    <div class="card" data-c="youth"><div class="card-icon">💼</div><p class="card-cat">청년·일자리</p><h3>강원대 오픈 취업박람회 정례화</h3><p>강원대 캠퍼스 내 연 2회 채용 박람회. 참가 학생 3,000명, 취업 연계 250건 이상.</p><span class="card-kpi">목표: 참여기업 80개사</span></div>
+    <div class="card" data-c="youth"><div class="card-icon">🚌</div><p class="card-cat">청년·일자리</p><h3>청년 교통비 부활</h3><p>산업단지 청년 근로자 교통비 월 5만원 지속 지원. 400명 대상, 이직률 10%p 감소.</p><span class="card-kpi">목표: 수혜 400명</span></div>
+    <div class="card" data-c="youth"><div class="card-icon">🏠</div><p class="card-cat">청년·일자리</p><h3>계단식 전입·정착 인센티브</h3><p>3~4학년 학기당 50만원↑, 졸업 후 정착 보너스 100만원. 20대 순증 전환 목표.</p><span class="card-kpi">목표: 정착 보너스 100명/년</span></div>
+    <div class="card" data-c="econ"><div class="card-icon">🛒</div><p class="card-cat">상권·경제</p><h3>대형마트 평일 의무휴업 전환</h3><p>현행 일요일 휴업을 평일로 전환. 골목상권 주말 매출 10~15% 증가 기대.</p><span class="card-kpi">목표: 1년차 조례 개정</span></div>
+    <div class="card" data-c="econ"><div class="card-icon">📈</div><p class="card-cat">상권·경제</p><h3>상권 빌드업 센터 운영</h3><p>자영업자 1:1 컨설팅, SNS 마케팅비 지원, 로컬 마케터 인턴십 운영.</p><span class="card-kpi">목표: 연 80개소 지원</span></div>
+    <div class="card" data-c="econ"><div class="card-icon">🌙</div><p class="card-cat">상권·경제</p><h3>춘천 명동 야시장·야간경제 활성화</h3><p>매주 금·토 야시장 개설, 독창적 창업 재산세 50% 감면. 명동 공실률 26%→15%.</p><span class="card-kpi">목표: 야간 매출 +30%</span></div>
+    <div class="card" data-c="trans"><div class="card-icon">🏫</div><p class="card-cat">교통 인프라</p><h3>스쿨존 탄력적 속도제한</h3><p>심야·주말 50km/h 상향, 시범 30개소 적용. 급제동 민원 40% 감소 목표.</p><span class="card-kpi">목표: 시범 30개소</span></div>
+    <div class="card" data-c="trans"><div class="card-icon">🚐</div><p class="card-cat">교통 인프라</p><h3>강원대 자율주행 셔틀 도입</h3><p>캠퍼스 내 레벨4 자율주행 셔틀 2대 운행, 야간 주차 200면 주민 개방.</p><span class="card-kpi">목표: 일 이용자 500명(3년차)</span></div>
+    <div class="card" data-c="safe"><div class="card-icon">⚡</div><p class="card-cat">안전·환경</p><h3>골목길 전신주 지중화</h3><p>효자동·석사동 노후 구간 1.5km 전선 지중 매립. 화재·보행 안전 확보.</p><span class="card-kpi">목표: 1.5km 완료(4년차)</span></div>
+    <div class="card" data-c="safe"><div class="card-icon">🔦</div><p class="card-cat">안전·환경</p><h3>스마트 안심 귀갓길</h3><p>CCTV·비상벨·LED 일체형 스마트 안전등 50기 설치. 야간 범죄 신고 25% 감소.</p><span class="card-kpi">목표: 50기 설치</span></div>
+    <div class="card" data-c="safe"><div class="card-icon">🌿</div><p class="card-cat">안전·환경</p><h3>공공시설 태양광 + 탄소중립 녹지</h3><p>공공시설 20개소 태양광, 탄소흡수 녹지 10개소. 연 CO₂ 270톤 감축.</p><span class="card-kpi">목표: CO₂ 270톤 감축</span></div>
+    <div class="card" data-c="welf"><div class="card-icon">📚</div><p class="card-cat">복지·교육</p><h3>담작은도서관 권역별 확대</h3><p>성공 모델 담작은도서관 추가 3개 권역 설치. 어린이 독서율 15%p 상승 목표.</p><span class="card-kpi">목표: 연 이용자 3만명</span></div>
+    <div class="card" data-c="welf"><div class="card-icon">💑</div><p class="card-cat">복지·교육</p><h3>신혼부부 결혼장려금 신설</h3><p>39세 이하 신혼부부 200만원 춘천사랑상품권 지급. 연 600쌍 목표.</p><span class="card-kpi">목표: 혼인 건수 +5%</span></div>
+    <div class="card" data-c="welf"><div class="card-icon">🥚</div><p class="card-cat">복지·교육</p><h3>난자 냉동 시술비 지원</h3><p>20~49세 춘천 여성 시술비 50%, 최대 200만원 지원. 청년 여성 정착 유도.</p><span class="card-kpi">목표: 연 30~50명 지원</span></div>
+    <div class="card" data-c="welf"><div class="card-icon">🐕</div><p class="card-cat">복지·교육</p><h3>춘천 펫파크 조성</h3><p>반려견 놀이터·유기동물 입양센터·기초 의료 공간 복합 운영. 유기동물 입양률 32%→50%.</p><span class="card-kpi">목표: 연 이용객 1.5만명</span></div>
+    <div class="card" data-c="ref"><div class="card-icon">📊</div><p class="card-cat">행정혁신</p><h3>의정비 경제성장률 연동제</h3><p>셀프 인상 금지, GRDP 증가율 연동. 연 2회 의정 보고회 의무화.</p><span class="card-kpi">목표: 셀프 인상 0회</span></div>
+    <div class="card" data-c="ref"><div class="card-icon">📌</div><p class="card-cat">행정혁신</p><h3>정당 현수막 지정 게시대 의무화</h3><p>무분별한 현수막 금지, 50개소 지정 게시대 설치. 불법 현수막 민원 80% 감소.</p><span class="card-kpi">목표: 불법 현수막 민원 -80%</span></div>
+    <div class="card" data-c="ref"><div class="card-icon">🏘️</div><p class="card-cat">행정혁신</p><h3>주민자치지원센터 슬림형 재추진</h3><p>5~7명 경량 모델로 재설계. 예산 50% 절감, 읍면동 21개 협의체 구성.</p><span class="card-kpi">목표: 주민자치 만족도 80점</span></div>
+  </div>
+</section>
+<div class="stripe"></div>
+
+<section id="contact" class="sec">
+  <p class="sec-label reveal">연락처 &amp; 지지하기</p>
+  <h2 class="sec-title reveal">함께 만드는<br>변화의 첫 걸음</h2>
+  <p class="sec-sub reveal">공약 문의, 정책 제안, 지지 의사 표시 모두 환영합니다.<br>편한 채널로 연락해 주세요.</p>
+  <div class="contact-grid">
+    <a href="https://www.instagram.com/taeyoung_choe" target="_blank" class="contact-card">
+      <div class="c-icon">📸</div><div><div class="c-label">인스타그램</div><div class="c-val">@taeyoung_choe</div></div>
+    </a>
+    <a href="https://open.kakao.com/o/g9laeMQh" target="_blank" class="contact-card">
+      <div class="c-icon">💬</div><div><div class="c-label">카카오톡 오픈채팅</div><div class="c-val">지지 / 문의하기</div></div>
+    </a>
+    <a href="https://blog.naver.com/taeyoung_choe" target="_blank" class="contact-card">
+      <div class="c-icon">📝</div><div><div class="c-label">네이버 블로그</div><div class="c-val">후보 활동 보러가기</div></div>
+    </a>
+  </div>
+</section>
+
+<section id="cta">
+  <p class="sec-label">지지해주세요</p>
+  <h2 class="sec-title">우리 얘기는<br>우리가 해야 합니다</h2>
+  <p>강원대 학생, 춘천 2030 청년의 한 표가<br>시의회를 바꾸는 시작입니다.</p>
+  <div>
+    <a href="https://open.kakao.com/o/g9laeMQh" target="_blank" class="btn-w">💬 카카오톡 함께하기</a>
+    <a href="https://blog.naver.com/taeyoung_choe" target="_blank" class="btn-ow">📝 후보 활동 보러가기</a>
+  </div>
+</section>
+
+<footer>
+  <strong>최태영</strong> | 2026 춘천시의원 후보 · 라선거구 | 개혁신당<br>
+  강원대학교 춘천캠퍼스 포함 라선거구 — 청년이 직접 만드는 변화<br>
+  💬 open.kakao.com/o/g9laeMQh &nbsp;|&nbsp; 📸 @taeyoung_choe &nbsp;|&nbsp; 📝 blog.naver.com/taeyoung_choe<br>
+  <small style="color:#333;margin-top:.4rem;display:block;">본 페이지는 선거운동을 위한 후보자 소개 페이지입니다.</small>
+</footer>
+<script>
+(function(){
+  if(typeof CSS==='undefined'||!CSS.supports('animation-timeline','scroll()')){
+    var els=document.querySelectorAll('.reveal');
+    if(typeof IntersectionObserver!=='undefined'){
+      var io=new IntersectionObserver(function(e){
+        e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});
+      },{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+      for(var i=0;i<els.length;i++) io.observe(els[i]);
+    } else {
+      for(var i=0;i<els.length;i++) els[i].classList.add('visible');
+    }
+  }
+})();
+</script>
+</body>
+</html>
